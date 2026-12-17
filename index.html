@@ -181,10 +181,12 @@ section>.wrap{position:relative;z-index:1}
 .ab-statement em{font-style:normal;color:var(--accent)}
 .ab-body{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
 .ab-text{font-size:19px;color:var(--muted);max-width:560px}
-.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line)}
-.ab-stats dt{font-size:clamp(30px,3.2vw,50px);font-weight:500;line-height:1;letter-spacing:-.035em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ab-stats dd{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
-.ab-side .partner{margin-top:48px}
+.ab-stats{margin:48px 0 0;padding:0}
+.ab-stats>div{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.ab-stats dt{font-size:clamp(30px,2.9vw,44px);font-weight:500;line-height:1;letter-spacing:-.035em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-stats dd{margin:0;color:var(--muted);font-size:15px;line-height:1.4;text-align:right}
+.ab-side .partner{margin-top:0;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ab-side .partner small{font-size:15px}
 .ab-hyrox{margin-top:160px;scroll-margin-top:110px}
 .ab-hyrox-head{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
 .ab-hyrox-head .lead{margin-top:0}
@@ -374,12 +376,14 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .faq details p{padding:0 18px 20px}
   .review-text{padding:30px 24px}
   .reviews-head .arrows{display:none}
-  .partner{flex-direction:column;align-items:flex-start;gap:12px}
-  .ab-stats{grid-template-columns:1fr;gap:0;margin-top:36px;padding-top:0;border-top:0}
-  .ab-stats>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-  .ab-stats>div:last-child{border-bottom:1px solid var(--line)}
+  .ab-stats{margin-top:36px}
+  .ab-stats>div{gap:16px;padding:16px 0}
   .ab-stats dt{font-size:28px}
-  .ab-stats dd{margin:0;text-align:right}
+  .ab-stats dd{font-size:14px}
+  .ab-side .partner{padding:12px 0}
+  .ab-side .partner small{font-size:14px}
+  .partner-logo{height:52px;padding:0 16px}
+  .partner-logo img{height:24px}
   .steps{grid-template-columns:1fr;gap:0}
   .steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:24px 0}
   .steps li:last-child{border-bottom:1px solid var(--ink-line)}
