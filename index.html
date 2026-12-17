@@ -123,7 +123,7 @@ section>.wrap{position:relative;z-index:1}
 .about-photo video{width:100%;height:100%;object-fit:cover}
 .about p{color:var(--muted);font-size:18px;margin-top:18px;max-width:520px}
 .about p:first-of-type{margin-top:26px}
-.partner{display:flex;align-items:center;gap:20px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.partner{display:flex;align-items:center;gap:20px;margin-top:36px}
 .partner small{color:var(--muted);font-size:14px;white-space:nowrap}
 .partner-logo{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:16px;letter-spacing:.01em;transition:border-color .2s,background .2s}
 .partner-logo:hover{border-color:rgba(242,174,60,.5);background:var(--surface-2)}
@@ -170,7 +170,9 @@ section>.wrap{position:relative;z-index:1}
 .rows a{border-bottom:1px solid rgba(255,255,255,.25)}
 .rows a:hover{color:var(--accent);border-color:var(--accent)}
 .price{margin-top:28px;font-size:15px;color:var(--muted)}
-.price b{display:block;font-size:30px;font-weight:500;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:2px}
+.price b{font-size:30px;font-weight:500;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.price-row span{text-align:right}
 .offer .btn{margin-top:28px;align-self:flex-start}
 .offer.is-accent{position:relative;background:radial-gradient(120% 70% at 100% 0%,rgba(240,138,58,.16),transparent 60%),linear-gradient(180deg,rgba(242,174,60,.05),transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px rgba(242,174,60,.28)}
 .offers .offer .push{margin-top:auto}
@@ -481,28 +483,26 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       <article class="offer is-accent rv" id="osobni">
         <h3>Osobní trénink</h3>
         <p class="sub">V Praze, jeden na jednoho</p>
-        <p class="desc">Trénujeme spolu v posilovně. Hlídám techniku, tempo a to, aby měl každý trénink jasný cíl.</p>
         <ul class="rows">
           <li><svg class="ic"><use href="#i-map-pin"/></svg><span><a data-map="Next.Move Churchill Praha" href="#" target="_blank" rel="noopener">Next.Move Churchill</a>, <a data-map="Next.Move Holešovice Praha" href="#" target="_blank" rel="noopener">Holešovice</a> a <a data-map="Next.Move Karlín Praha" href="#" target="_blank" rel="noopener">Karlín</a></span></li>
           <li><svg class="ic"><use href="#i-target"/></svg>Plán podle tvého cíle a času</li>
           <li><svg class="ic"><use href="#i-timer"/></svg>Příprava na HYROX i na běžnou formu</li>
         </ul>
         <div class="push"></div>
-        <p class="price">Cena<b>od 800 Kč</b>za 60 min</p>
+        <div class="price">Cena<div class="price-row"><b>od 800 Kč</b><span>za 60 min</span></div></div>
         <a class="btn btn-primary" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
       </article>
 
       <article class="offer rv" id="online">
         <h3>Online coaching</h3>
         <p class="sub">Odkudkoliv, plán v mobilu</p>
-        <p class="desc">Trénuješ, kdy se ti to hodí. Já hlídám plán, techniku a progres.</p>
         <ul class="rows">
           <li><svg class="ic"><use href="#i-clipboard-list"/></svg>Tréninkový plán na každý týden</li>
           <li><svg class="ic"><use href="#i-camera"/></svg>Kontrola techniky z tvých videí</li>
           <li><svg class="ic"><use href="#b-whatsapp"/></svg>Check-in a úpravy přes WhatsApp</li>
         </ul>
         <div class="push"></div>
-        <p class="price">Cena<b>od 2 500 Kč</b>měsíčně</p>
+        <div class="price">Cena<div class="price-row"><b>od 2 500 Kč</b><span>měsíčně</span></div></div>
         <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o online coaching." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci online coaching</a>
       </article>
 
@@ -516,7 +516,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
           <li><svg class="ic"><use href="#i-minus"/></svg>Lze spojit s osobním tréninkem i online coachingem</li>
         </ul>
         <div class="push"></div>
-        <p class="price">Cena<b>od 1 500 Kč</b>jednorázově</p>
+        <div class="price">Cena<div class="price-row"><b>od 1 500 Kč</b><span>jednorázově</span></div></div>
         <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o jídelníček na míru." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci jídelníček</a>
       </article>
     </div>
@@ -539,7 +539,6 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
     </ol>
     <div class="process-cta rv">
       <a class="btn btn-dark" data-wa="Ahoj Andrew, chci začít. Kdy máš volno na konzultaci?" href="https://wa.me/420607778616" target="_blank" rel="noopener"><svg class="ic" style="color:inherit"><use href="#b-whatsapp"/></svg>Udělat první krok</a>
-      <span><svg class="ic"><use href="#i-check"/></svg> Odpovím do 24 hodin</span>
     </div>
 
     <div class="faq-wrap">
