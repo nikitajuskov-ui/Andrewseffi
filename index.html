@@ -27,7 +27,8 @@
   --accent:#F2AE3C;
   --accent-ink:#B8651C;
   --grad:linear-gradient(100deg,#F08A3A 0%,#F2AE3C 100%);
-  --wrap:1200px;
+  --wrap:1440px;
+  --gutter:clamp(24px,4vw,64px);
   --r:20px;
   --font:'Google Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
@@ -43,7 +44,7 @@ ul{margin:0;padding:0;list-style:none}
 ::selection{background:var(--accent);color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:middle}
-.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.wrap{width:min(var(--wrap),100% - 2 * var(--gutter));margin-inline:auto}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 28px;border-radius:999px;font-size:16px;font-weight:500;line-height:1;white-space:nowrap;transition:transform .2s ease,background-color .2s ease,filter .2s ease}
@@ -79,6 +80,27 @@ ul{margin:0;padding:0;list-style:none}
 .drawer-foot a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(242,240,236,.25);color:var(--text);transition:background .2s,color .2s,border-color .2s,transform .2s}
 .drawer-foot a:hover{background:var(--grad);color:var(--ink);border-color:transparent;transform:translateY(-2px)}
 .drawer-foot .ic{width:24px;height:24px}
+/* Desktop hlavička */
+.site-header{display:none}
+.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;height:84px}
+.header-nav{display:flex;gap:32px;justify-self:start}
+.header-nav a{font-size:15px;font-weight:500;color:rgba(242,240,236,.86);white-space:nowrap;transition:color .2s}
+.header-nav a:hover{color:var(--accent)}
+.site-header .logo{justify-self:center;font-size:24px}
+.header-actions{display:flex;align-items:center;gap:12px;justify-self:end}
+.icon-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(242,240,236,.25);color:var(--text);transition:background .2s,color .2s,border-color .2s}
+.icon-btn:hover{background:var(--grad);color:var(--ink);border-color:transparent}
+.icon-btn .ic{width:20px;height:20px}
+.btn-sm{padding:14px 22px;font-size:15px}
+.btn-sm .ic{width:17px;height:17px}
+@media (min-width:1001px){
+  .menu-pill,.drawer,.scrim{display:none}
+  .site-header{display:block;position:fixed;top:0;left:0;right:0;z-index:120;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+  .site-header::before{content:"";position:absolute;inset:0 0 -48px;z-index:-1;background:linear-gradient(rgba(20,20,20,.5),transparent);pointer-events:none;transition:opacity .3s}
+  .site-header.is-scrolled{background:rgba(20,20,20,.65);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom-color:rgba(255,255,255,.08)}
+  .site-header.is-scrolled::before{opacity:0}
+}
+@media (min-width:1001px) and (max-width:1240px){.header-nav .hn-opt{display:none}}
 
 
 /* Sections */
@@ -86,7 +108,7 @@ section{padding:120px 0}
 /* Číslo sekce na pozadí */
 section{position:relative;overflow:clip}
 section>.wrap{position:relative;z-index:1}
-.sec-num{position:absolute;z-index:0;top:56px;right:max(24px,calc((100vw - var(--wrap)) / 2 - 8px));font-size:clamp(120px,17vw,260px);font-weight:600;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px rgba(242,240,236,.07);pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
+.sec-num{position:absolute;z-index:0;top:56px;right:max(calc(var(--gutter) - 8px),calc((100vw - var(--wrap)) / 2 - 8px));font-size:clamp(120px,17vw,260px);font-weight:600;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px rgba(242,240,236,.07);pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
 .light .sec-num{-webkit-text-stroke-color:rgba(29,27,25,.1)}
 .contact .sec-num{top:auto;bottom:40px;-webkit-text-stroke-color:rgba(242,240,236,.12)}
 .light{background:var(--light);color:var(--ink)}
@@ -105,7 +127,7 @@ section>.wrap{position:relative;z-index:1}
 .hero-place{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:var(--muted)}
 .hero-place .ic{color:var(--accent)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.video-toggle{position:absolute;right:24px;bottom:28px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,20,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.video-toggle{position:absolute;right:max(var(--gutter),calc((100vw - var(--wrap)) / 2));bottom:28px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,20,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .video-toggle .ic{width:18px;height:18px}
 
 /* S čím ti pomůžu */
@@ -354,7 +376,25 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 <symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
 </svg>
 
-<!-- MENU: sticky tlačítko vlevo -->
+<!-- HLAVIČKA: desktop -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <nav class="header-nav" aria-label="Hlavní navigace">
+      <a href="#o-mne">O mně</a>
+      <a href="#hyrox">HYROX</a>
+      <a href="#spoluprace">Trénink &amp; ceny</a>
+      <a href="#jak" class="hn-opt">Jak to probíhá</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#uvod" class="logo" aria-label="Andrew Seffi – úvod">Andrew Seffi</a>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener" aria-label="Instagram @andrew_seffi"><svg class="ic"><use href="#b-instagram"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="#kontakt"><svg class="ic"><use href="#i-calendar"/></svg>Rezervovat trénink</a>
+    </div>
+  </div>
+</header>
+
+<!-- MENU: tablet a mobil -->
 <div class="menu-pill">
   <a href="#uvod" class="logo" aria-label="Andrew Seffi – úvod">Andrew Seffi</a>
   <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
@@ -669,6 +709,12 @@ burger.addEventListener('click', () => setMenu(!document.body.classList.contains
 $('#scrim').addEventListener('click', () => setMenu(false));
 $$('#drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+// Hlavička: pozadí po odrolování
+const hdr = $('#siteHeader');
+const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // Video pauza / přehrát
 const video = $('#heroVideo'), vt = $('#videoToggle');
