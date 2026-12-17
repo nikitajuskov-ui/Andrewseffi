@@ -191,11 +191,14 @@ section>.wrap{position:relative;z-index:1}
 .ab-head{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start;margin-bottom:88px}
 .ab-statement{font-size:clamp(26px,2.7vw,42px);line-height:1.22;letter-spacing:-.025em;color:var(--text);max-width:760px}
 .ab-statement em{font-style:normal;color:var(--accent)}
-.ab-body{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.ab-body{display:grid;grid-template-columns:13fr 11fr;gap:72px;align-items:center}
+.about2{background:#07070A}
+.about2 .about-photo{aspect-ratio:1.3/1;background:#07070A;border-radius:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 94%,transparent);mask-composite:intersect}
 .ab-text{font-size:19px;color:var(--muted);max-width:560px}
 .ab-stats{margin:48px 0 0;padding:0}
 .ab-stats>div{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
 .ab-stats dt{font-size:clamp(30px,2.9vw,44px);font-weight:500;line-height:1;letter-spacing:-.035em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-stats>div:last-child{border-bottom:1px solid var(--line)}
 .ab-stats dd{margin:0;color:var(--muted);font-size:15px;line-height:1.4;text-align:right}
 .ab-side .partner{margin-top:0;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ab-side .partner small{font-size:15px}
@@ -549,7 +552,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       <p class="ab-statement">Jsem Andrew. Trénuju lidi v Praze i online a <em>sám závodím v HYROX.</em></p>
     </div>
     <div class="ab-body">
-      <div class="about-photo rv"><video id="aboutVideo" src="video/o-mne.mp4" poster="img/o-mne-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Andrew Seffi"></video></div>
+      <div class="about-photo rv"><video id="aboutVideo" src="video/o-mne-wide.mp4" poster="img/o-mne-wide-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Andrew Seffi"></video></div>
       <div class="ab-side rv">
         <p class="ab-text">Stavím na jednoduchém plánu, dobré technice a pravidelnosti. Žádné extrémy, jen poctivá práce, která přináší výsledky.</p>
         <dl class="ab-stats">
@@ -557,10 +560,12 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
           <div><dt>4</dt><dd>Závody v roce 2026</dd></div>
           <div><dt>Top 24 %</dt><dd>Barcelona, 298. z 1 250</dd></div>
         </dl>
+        <!-- Logo Scitec (img/scitec.png) dočasně skryté – přesuneme jinam
         <div class="partner">
           <small>Spolupracuji se značkou</small>
           <a class="partner-logo" href="https://www.scitec.cz/" target="_blank" rel="noopener" aria-label="Scitec Nutrition – scitec.cz"><img src="img/scitec.png" alt="Scitec Nutrition" onerror="this.replaceWith('Scitec Nutrition')"><svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
         </div>
+        -->
       </div>
     </div>
 
