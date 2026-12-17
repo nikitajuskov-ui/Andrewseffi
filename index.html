@@ -175,13 +175,9 @@ section{padding:120px 0}
 
 /* Jak spolupráce probíhá */
 .process{position:relative;overflow:hidden}
-.process::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(240,138,58,.16),transparent 65%);pointer-events:none}
 .process-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:64px 0 0;padding:0;list-style:none;counter-reset:step}
-.timeline::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--ink-line) 0 8px,transparent 8px 16px)}
 .timeline li{position:relative;display:flex;flex-direction:column;gap:20px}
-.timeline .dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--light);border:2px solid var(--ink-line);font-size:20px;font-weight:500;color:var(--ink)}
-.timeline li:first-child .dot{background:var(--grad);border-color:transparent}
 .timeline .card{flex:1;padding:28px 26px;border-radius:var(--r);background:var(--light-2);transition:transform .3s ease,background .3s}
 .timeline li:hover .card{transform:translateY(-4px);background:var(--light-3)}
 .timeline .card .ic{width:26px;height:26px;color:var(--accent-ink)}
@@ -290,9 +286,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .offers{grid-template-columns:1fr}
   .offer{padding:30px 24px}
   .timeline{grid-template-columns:1fr;gap:14px}
-  .timeline li{flex-direction:row;gap:16px}
-  .timeline::before{display:block;left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink-line) 0 8px,transparent 8px 16px)}
-  .timeline .dot{width:52px;height:52px;font-size:18px}
+  .timeline li{flex-direction:column}
   .timeline .card{padding:22px}
   .faq summary{padding:18px 18px;font-size:17px}
   .faq details p{padding:0 18px 20px}
@@ -498,10 +492,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       <p class="lead" style="margin:0">Čtyři kroky. Většinu vyřešíme rychle přes WhatsApp.</p>
     </div>
     <ol class="timeline">
-      <li class="rv"><span class="dot">1</span><div class="card"><svg class="ic"><use href="#b-whatsapp"/></svg><h3>Napíšeš mi</h3><p>Pár vět o tom, co chceš zlepšit. Na WhatsApp nebo Instagram.</p></div></li>
-      <li class="rv"><span class="dot">2</span><div class="card"><svg class="ic"><use href="#i-message-circle"/></svg><h3>Úvodní konzultace</h3><p>Probereme cíl, zkušenosti a čas. Osobně v Next.Move nebo online.</p></div></li>
-      <li class="rv"><span class="dot">3</span><div class="card"><svg class="ic"><use href="#i-clipboard-list"/></svg><h3>Plán na míru</h3><p>Trénink a podle potřeby jídelníček, nastavené na tvůj režim.</p></div></li>
-      <li class="rv"><span class="dot">4</span><div class="card"><svg class="ic"><use href="#i-trending-up"/></svg><h3>Trénujeme</h3><p>Pravidelná kontrola, úpravy plánu a podpora, kdykoliv potřebuješ.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#b-whatsapp"/></svg><h3>Napíšeš mi</h3><p>Pár vět o tom, co chceš zlepšit. Na WhatsApp nebo Instagram.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-message-circle"/></svg><h3>Úvodní konzultace</h3><p>Probereme cíl, zkušenosti a čas. Osobně v Next.Move nebo online.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-clipboard-list"/></svg><h3>Plán na míru</h3><p>Trénink a podle potřeby jídelníček, nastavené na tvůj režim.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-trending-up"/></svg><h3>Trénujeme</h3><p>Pravidelná kontrola, úpravy plánu a podpora, kdykoliv potřebuješ.</p></div></li>
     </ol>
     <div class="process-cta rv">
       <a class="btn btn-dark" data-wa="Ahoj Andrew, chci začít. Kdy máš volno na konzultaci?" href="https://wa.me/420607778616" target="_blank" rel="noopener"><svg class="ic" style="color:inherit"><use href="#b-whatsapp"/></svg>Udělat první krok</a>
