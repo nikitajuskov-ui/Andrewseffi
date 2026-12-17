@@ -126,6 +126,20 @@ section>.wrap{position:relative;z-index:1}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .video-toggle{position:absolute;right:max(var(--gutter),calc((100vw - var(--wrap)) / 2));bottom:28px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,20,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .video-toggle .ic{width:18px;height:18px}
+.hero-proof{display:none}
+.proof-avatars{display:flex}
+.proof-av,.proof-count{width:58px;height:58px;border-radius:50%;border:3px solid #F2F0EC;display:grid;place-items:center;overflow:hidden;margin-left:-16px;flex:none}
+.proof-av:first-child{margin-left:0}
+.proof-av{background:#3A3633;color:rgba(242,240,236,.5)}
+.proof-av .ic{width:24px;height:24px}
+.proof-av img{width:100%;height:100%;object-fit:cover}
+.proof-count{background:var(--bg);color:#fff;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.hero-proof p{font-size:16px;line-height:1.3;color:#fff}
+@media (min-width:1001px){
+  .hero-content{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+  .hero-proof{display:flex;align-items:center;gap:16px;flex:none;margin-bottom:-3px}
+  .video-toggle{display:none}
+}
 
 /* S čím ti pomůžu */
 .split{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
@@ -372,6 +386,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol>
 <symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
 </svg>
 
 <!-- HLAVIČKA: desktop (pill přes celou šířku) -->
@@ -428,11 +443,23 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.removeAttribute('autoplay');})();
   </script>
   <div class="wrap hero-content">
-    <h1>Andrew Seffi</h1>
-    <p class="hero-text">Osobní trenér a závodník HYROX. Trénuju v Praze a online s každým, kdo chce být silnější a vydržet víc.</p>
-    <p class="hero-place"><svg class="ic"><use href="#i-map-pin"/></svg>Next.Move Churchill, Holešovice a Karlín</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#kontakt"><svg class="ic"><use href="#i-calendar"/></svg>Rezervuj si trénink</a>
+    <div class="hero-main">
+      <h1>Andrew Seffi</h1>
+      <p class="hero-text">Osobní trenér a závodník HYROX. Trénuju v Praze a online s každým, kdo chce být silnější a vydržet víc.</p>
+      <p class="hero-place"><svg class="ic"><use href="#i-map-pin"/></svg>Next.Move Churchill, Holešovice a Karlín</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#kontakt"><svg class="ic"><use href="#i-calendar"/></svg>Rezervuj si trénink</a>
+      </div>
+    </div>
+    <!-- Klienti (desktop): ZÁSTUPNÉ – místo <svg> vlož <img src="img/klienti/1.jpg" alt=""> a uprav počet -->
+    <div class="hero-proof">
+      <div class="proof-avatars" aria-hidden="true">
+        <span class="proof-av"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="proof-av"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="proof-av"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="proof-count">+100</span>
+      </div>
+      <p>Spokojení<br>klienti</p>
     </div>
   </div>
   <button class="video-toggle" id="videoToggle" aria-label="Pozastavit video"><svg class="ic"><use href="#i-pause"/></svg></button>
