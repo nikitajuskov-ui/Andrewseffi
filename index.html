@@ -237,6 +237,7 @@ section>.wrap{position:relative;z-index:1}
 .process-cta .ic{color:var(--accent-ink)}
 
 .faq-wrap{display:grid;grid-template-columns:5fr 7fr;gap:24px;margin-top:100px;align-items:stretch}
+#faq .faq-wrap{margin-top:0}
 .faq-card{position:relative;overflow:hidden;border-radius:var(--r);min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;color:var(--text);isolation:isolate}
 .faq-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
 .faq-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,20,20,.92),rgba(20,20,20,.35) 55%,rgba(20,20,20,.1))}
@@ -420,8 +421,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       <nav class="header-nav" aria-label="Hlavní navigace">
         <a href="#o-mne">O mně</a>
         <a href="#hyrox">HYROX</a>
-        <a href="#spoluprace">Trénink &amp; ceny</a>
         <a href="#jak">Jak to probíhá</a>
+        <a href="#spoluprace">Trénink &amp; ceny</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <div class="header-actions">
@@ -443,10 +444,11 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
     <a href="#pomoc"><small>01</small>S čím ti pomůžu</a>
     <a href="#o-mne"><small>02</small>O mně</a>
     <a href="#hyrox"><small>03</small>HYROX</a>
-    <a href="#spoluprace"><small>04</small>Trénink & ceny</a>
-    <a href="#jak"><small>05</small>Jak to probíhá</a>
-    <a href="#recenze"><small>06</small>Recenze</a>
-    <a href="#kontakt"><small>07</small>Kontakt</a>
+    <a href="#jak"><small>04</small>Jak to probíhá</a>
+    <a href="#spoluprace"><small>05</small>Trénink & ceny</a>
+    <a href="#faq"><small>06</small>Časté otázky</a>
+    <a href="#recenze"><small>07</small>Recenze</a>
+    <a href="#kontakt"><small>08</small>Kontakt</a>
   </nav>
   <div class="drawer-foot">
     <a data-wa="Ahoj Andrew, chci začít trénovat." href="https://wa.me/420607778616" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#b-whatsapp"/></svg></a>
@@ -589,9 +591,29 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </section>
 
+<!-- JAK SPOLUPRÁCE PROBÍHÁ -->
+<section class="light process" id="jak">
+  <span class="sec-num" aria-hidden="true">04</span>
+  <div class="wrap">
+    <div class="process-head rv">
+      <h2 class="h2">Jak spolupráce <br>probíhá</h2>
+      <p class="lead" style="margin:0">Čtyři kroky. Většinu vyřešíme rychle přes WhatsApp.</p>
+    </div>
+    <ol class="timeline">
+      <li class="rv"><div class="card"><svg class="ic"><use href="#b-whatsapp"/></svg><h3>Napíšeš mi</h3><p>Pár vět o tom, co chceš zlepšit. Na WhatsApp nebo Instagram.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-message-circle"/></svg><h3>Úvodní konzultace</h3><p>Probereme cíl, zkušenosti a čas. Osobně v Next.Move nebo online.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-clipboard-list"/></svg><h3>Plán na míru</h3><p>Trénink a podle potřeby jídelníček, nastavené na tvůj režim.</p></div></li>
+      <li class="rv"><div class="card"><svg class="ic"><use href="#i-trending-up"/></svg><h3>Trénujeme</h3><p>Pravidelná kontrola, úpravy plánu a podpora, kdykoliv potřebuješ.</p></div></li>
+    </ol>
+    <div class="process-cta rv">
+      <a class="btn btn-dark" data-wa="Ahoj Andrew, chci začít. Kdy máš volno na konzultaci?" href="https://wa.me/420607778616" target="_blank" rel="noopener"><svg class="ic" style="color:inherit"><use href="#b-whatsapp"/></svg>Udělat první krok</a>
+    </div>
+  </div>
+</section>
+
 <!-- OSOBNÍ TRÉNINK / ONLINE / JÍDELNÍČEK  (ceny jsou ukázkové – uprav) -->
 <section id="spoluprace">
-  <span class="sec-num" aria-hidden="true">04</span>
+  <span class="sec-num" aria-hidden="true">05</span>
   <div class="wrap">
     <div class="offer-head rv">
       <h2 class="h2">Jak můžeme <br>spolupracovat</h2>
@@ -640,24 +662,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </section>
 
-<!-- JAK SPOLUPRÁCE PROBÍHÁ + FAQ -->
-<section class="light process" id="jak">
-  <span class="sec-num" aria-hidden="true">05</span>
+<!-- ČASTÉ OTÁZKY -->
+<section class="light" id="faq">
+  <span class="sec-num" aria-hidden="true">06</span>
   <div class="wrap">
-    <div class="process-head rv">
-      <h2 class="h2">Jak spolupráce <br>probíhá</h2>
-      <p class="lead" style="margin:0">Čtyři kroky. Většinu vyřešíme rychle přes WhatsApp.</p>
-    </div>
-    <ol class="timeline">
-      <li class="rv"><div class="card"><svg class="ic"><use href="#b-whatsapp"/></svg><h3>Napíšeš mi</h3><p>Pár vět o tom, co chceš zlepšit. Na WhatsApp nebo Instagram.</p></div></li>
-      <li class="rv"><div class="card"><svg class="ic"><use href="#i-message-circle"/></svg><h3>Úvodní konzultace</h3><p>Probereme cíl, zkušenosti a čas. Osobně v Next.Move nebo online.</p></div></li>
-      <li class="rv"><div class="card"><svg class="ic"><use href="#i-clipboard-list"/></svg><h3>Plán na míru</h3><p>Trénink a podle potřeby jídelníček, nastavené na tvůj režim.</p></div></li>
-      <li class="rv"><div class="card"><svg class="ic"><use href="#i-trending-up"/></svg><h3>Trénujeme</h3><p>Pravidelná kontrola, úpravy plánu a podpora, kdykoliv potřebuješ.</p></div></li>
-    </ol>
-    <div class="process-cta rv">
-      <a class="btn btn-dark" data-wa="Ahoj Andrew, chci začít. Kdy máš volno na konzultaci?" href="https://wa.me/420607778616" target="_blank" rel="noopener"><svg class="ic" style="color:inherit"><use href="#b-whatsapp"/></svg>Udělat první krok</a>
-    </div>
-
     <div class="faq-wrap">
       <div class="faq-card rv">
         <img src="img/faq-2.jpg" alt="" loading="lazy">
@@ -678,7 +686,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 
 <!-- RECENZE KLIENTŮ  (ukázkové – nahraď skutečnými recenzemi a fotkami) -->
 <section id="recenze">
-  <span class="sec-num" aria-hidden="true">06</span>
+  <span class="sec-num" aria-hidden="true">07</span>
   <div class="wrap">
     <div class="reviews-head rv">
       <h2 class="h2">Co říkají klienti</h2>
@@ -718,7 +726,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 
 <!-- KONTAKT -->
 <section class="contact" id="kontakt">
-  <span class="sec-num" aria-hidden="true">07</span>
+  <span class="sec-num" aria-hidden="true">08</span>
   <img class="bg" src="img/kontakt-2.jpg" alt="" loading="lazy">
   <div class="wrap rv">
     <h2>Začneme?</h2>
