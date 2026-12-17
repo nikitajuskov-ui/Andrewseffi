@@ -96,10 +96,10 @@ section>.wrap{position:relative;z-index:1}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:500;font-size:16px;margin-bottom:10px}
 
 /* Hero */
-.hero{position:relative;height:100vh;height:100dvh;min-height:520px;padding:0;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;height:100vh;height:100lvh;min-height:520px;padding:0;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0%,rgba(20,20,20,.88) 24%,rgba(20,20,20,.45) 52%,rgba(20,20,20,.1) 74%,rgba(20,20,20,.35) 100%)}
-.hero-content{padding:160px 0 76px}
+.hero-content{padding:160px 0 calc(76px + (100lvh - 100svh))}
 .hero h1{font-size:clamp(42px,11vw,104px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .hero-text{font-size:clamp(18px,1.7vw,22px);line-height:1.55;max-width:600px;margin-top:28px;color:rgba(255,255,255,.92)}
 .hero-place{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:var(--muted)}
@@ -141,8 +141,9 @@ section>.wrap{position:relative;z-index:1}
 .results p{color:var(--muted);font-size:15px;margin-top:2px}
 .results .time{font-size:clamp(24px,2.6vw,32px);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .next-race{margin-top:40px;padding:22px 24px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.next-race .lbl{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
-.next-race .lbl .ic{color:var(--accent);width:18px;height:18px}
+.next-race .lbl{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px}
+.next-race .lbl .ico{width:52px;height:52px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.next-race .lbl .ic{color:var(--accent);width:28px;height:28px}
 .next-race b{display:block;color:#fff;font-weight:500;font-size:18px;margin-top:2px}
 .next-race .days{color:var(--accent);font-weight:500;white-space:nowrap}
 .next-race a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500;white-space:nowrap}
@@ -171,12 +172,14 @@ section>.wrap{position:relative;z-index:1}
 .price{margin-top:28px;font-size:15px;color:var(--muted)}
 .price b{display:block;font-size:30px;font-weight:500;color:#fff;letter-spacing:-.02em;line-height:1.2}
 .offer .btn{margin-top:28px;align-self:flex-start}
-.offer.is-light{background:var(--light);color:var(--ink)}
-.offer.is-light .sub{color:var(--accent-ink)}
-.offer.is-light .desc,.offer.is-light .price{color:var(--ink-muted)}
-.offer.is-light .price b{color:var(--ink)}
-.offer.is-light .rows li{border-color:var(--ink-line)}
-.offer.is-light .rows .ic{color:var(--ink)}
+.offer.is-accent{background:var(--grad);color:var(--ink)}
+.offer.is-accent .sub{color:var(--ink);opacity:.8}
+.offer.is-accent .desc,.offer.is-accent .price{color:rgba(29,27,25,.75)}
+.offer.is-accent .price b{color:var(--ink)}
+.offer.is-accent .rows li{border-color:rgba(29,27,25,.18)}
+.offer.is-accent .rows .ic{color:var(--ink)}
+.offer.is-accent .rows a{border-color:rgba(29,27,25,.35)}
+.offer.is-accent .rows a:hover{color:var(--ink);border-color:var(--ink)}
 .offers .offer .push{margin-top:auto}
 
 /* Jak spolupráce probíhá */
@@ -280,7 +283,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 /* Responsive */
 @media (max-width:1000px){
   .offers{grid-template-columns:1fr 1fr}
-  .offer.is-light{grid-column:1/-1}
+  .offers .offer:last-child{grid-column:1/-1}
   .timeline{grid-template-columns:1fr 1fr}
   .timeline::before{display:none}
 }
@@ -303,8 +306,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .wrap{width:calc(100% - 40px)}
   .menu-pill{top:12px;left:12px;padding:11px 14px 11px 22px;gap:18px}
   .logo{font-size:20px}
-  .hero-content{padding-bottom:56px}
+  .hero-content{padding-bottom:calc(56px + (100lvh - 100svh))}
   .hero-ctas .btn{flex:1 1 auto}
+  .hero .hero-ctas .btn{flex:0 0 auto}
   .offers{grid-template-columns:1fr}
   .offer{padding:30px 24px}
   .timeline{grid-template-columns:1fr;gap:14px}
@@ -388,7 +392,6 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
     <p class="hero-place"><svg class="ic"><use href="#i-map-pin"/></svg>Next.Move Churchill, Holešovice a Karlín</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#osobni">Osobní trénink v Praze</a>
-      <a class="btn btn-outline" href="#online">Online coaching</a>
     </div>
   </div>
   <button class="video-toggle" id="videoToggle" aria-label="Pozastavit video"><svg class="ic"><use href="#i-pause"/></svg></button>
@@ -484,7 +487,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
       <p class="lead" style="margin:0">Osobně v Praze, online odkudkoliv. Jídelníček lze přidat k obojímu.</p>
     </div>
     <div class="offers">
-      <article class="offer rv" id="osobni">
+      <article class="offer is-accent rv" id="osobni">
         <h3>Osobní trénink</h3>
         <p class="sub">V Praze, jeden na jednoho</p>
         <p class="desc">Trénujeme spolu v posilovně. Hlídám techniku, tempo a to, aby měl každý trénink jasný cíl.</p>
@@ -495,7 +498,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
         </ul>
         <div class="push"></div>
         <p class="price">Cena<b>od 800 Kč</b>za 60 min</p>
-        <a class="btn btn-primary" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
+        <a class="btn btn-dark" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
       </article>
 
       <article class="offer rv" id="online">
@@ -512,7 +515,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
         <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o online coaching." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci online coaching</a>
       </article>
 
-      <article class="offer is-light rv">
+      <article class="offer rv">
         <h3>Jídelníček na míru</h3>
         <p class="sub">K tréninku i samostatně</p>
         <ul class="rows">
@@ -523,7 +526,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
         </ul>
         <div class="push"></div>
         <p class="price">Cena<b>od 1 500 Kč</b>jednorázově</p>
-        <a class="btn btn-dark" data-wa="Ahoj Andrew, mám zájem o jídelníček na míru." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci jídelníček</a>
+        <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o jídelníček na míru." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci jídelníček</a>
       </article>
     </div>
   </div>
@@ -681,9 +684,9 @@ const next = RACES.map(r => ({...r, d:new Date(r.date)})).filter(r => r.d > new 
 const nr = $('#nextRace');
 if (next) {
   const days = Math.ceil((next.d - new Date()) / 864e5);
-  nr.innerHTML = `<div class="lbl"><svg class="ic"><use href="#i-calendar"/></svg><div>Další závod<b>${next.name} · ${next.d.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})}</b></div></div><span class="days">za ${days} ${days === 1 ? 'den' : days < 5 ? 'dny' : 'dní'}</span>`;
+  nr.innerHTML = `<div class="lbl"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span><div>Další závod<b>${next.name} · ${next.d.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})}</b></div></div><span class="days">za ${days} ${days === 1 ? 'den' : days < 5 ? 'dny' : 'dní'}</span>`;
 } else {
-  nr.innerHTML = `<div class="lbl"><svg class="ic"><use href="#i-calendar"/></svg><div>Další závod<b>Brzy oznámím</b></div></div><a href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener">Sleduj Instagram<svg class="ic"><use href="#i-arrow-up-right"/></svg></a>`;
+  nr.innerHTML = `<div class="lbl"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span><div>Další závod<b>Brzy oznámím</b></div></div>`;
 }
 
 // Recenze – šipky
