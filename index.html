@@ -207,15 +207,15 @@ section>.wrap{position:relative;z-index:1}
 .ab-hyrox{margin-top:160px;scroll-margin-top:110px}
 .ab-hyrox-head{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
 .ab-hyrox-head .lead{margin-top:0}
-.ab-hyrox /* Instagram karusel */
-.ig{overflow:hidden}
+/* Instagram karusel */
+.ig{overflow:hidden;padding-top:0}
 .ig-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:48px}
-.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--light)}
-.ig-profile small{display:block;color:var(--ink-muted);font-size:13.5px;line-height:1.3}
+.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)}
+.ig-profile small{display:block;color:var(--muted);font-size:13.5px;line-height:1.3}
 .ig-marquee{overflow:hidden}
 .ig-track{display:flex;width:max-content;animation:igscroll 70s linear infinite}
 .ig-marquee:hover .ig-track{animation-play-state:paused}
-.ig-item{position:relative;display:block;flex:none;width:clamp(260px,26vw,400px);aspect-ratio:4/5;margin-right:16px;border-radius:18px;overflow:hidden;background:var(--light-3)}
+.ig-item{position:relative;display:block;flex:none;width:clamp(260px,26vw,400px);aspect-ratio:4/5;margin-right:16px;border-radius:18px;overflow:hidden;background:var(--surface)}
 @keyframes igscroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.ig-track{animation:none}.ig-marquee{overflow-x:auto}}
 @media (max-width:600px){.ig-head .btn{display:none}.ig-item{width:72vw;margin-right:12px}.ig-track{animation-duration:55s}}
@@ -696,14 +696,14 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 </section>
 
 <!-- INSTAGRAM (karusel přes celou šířku; fotky v img/ig/, každá vede na svůj příspěvek) -->
-<section class="ig light" id="instagram" aria-label="Instagram">
+<section class="ig" id="instagram" aria-label="Instagram">
   <div class="wrap">
     <div class="ig-head rv">
       <a class="ig-profile" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener">
         <span class="ig-avatar"><img src="img/ig/avatar.jpg" alt="Profilová fotka andrew_seffi" width="56" height="56"></span>
         <span><b>@andrew_seffi</b><small>13,7 tis. sledujících</small></span>
       </a>
-      <a class="btn btn-dark" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener"><svg class="ic"><use href="#b-instagram"/></svg>Sleduj mě na Instagramu</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener"><svg class="ic"><use href="#b-instagram"/></svg>Sleduj mě na Instagramu</a>
     </div>
   </div>
   <div class="ig-marquee">
