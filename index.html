@@ -172,14 +172,7 @@ section>.wrap{position:relative;z-index:1}
 .price{margin-top:28px;font-size:15px;color:var(--muted)}
 .price b{display:block;font-size:30px;font-weight:500;color:#fff;letter-spacing:-.02em;line-height:1.2}
 .offer .btn{margin-top:28px;align-self:flex-start}
-.offer.is-accent{background:var(--grad);color:var(--ink)}
-.offer.is-accent .sub{color:var(--ink);opacity:.8}
-.offer.is-accent .desc,.offer.is-accent .price{color:rgba(29,27,25,.75)}
-.offer.is-accent .price b{color:var(--ink)}
-.offer.is-accent .rows li{border-color:rgba(29,27,25,.18)}
-.offer.is-accent .rows .ic{color:var(--ink)}
-.offer.is-accent .rows a{border-color:rgba(29,27,25,.35)}
-.offer.is-accent .rows a:hover{color:var(--ink);border-color:var(--ink)}
+.offer.is-accent{position:relative;background:radial-gradient(120% 70% at 100% 0%,rgba(240,138,58,.16),transparent 60%),linear-gradient(180deg,rgba(242,174,60,.05),transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px rgba(242,174,60,.28)}
 .offers .offer .push{margin-top:auto}
 
 /* Jak spolupráce probíhá */
@@ -306,9 +299,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .wrap{width:calc(100% - 40px)}
   .menu-pill{top:12px;left:12px;padding:11px 14px 11px 22px;gap:18px}
   .logo{font-size:20px}
-  .hero-content{padding-bottom:calc(56px + (100lvh - 100svh))}
+  .hero-content{padding-bottom:calc(88px + (100lvh - 100svh))}
+  .btn{width:100%;align-self:stretch}
   .hero-ctas .btn{flex:1 1 auto}
-  .hero .hero-ctas .btn{flex:0 0 auto}
   .offers{grid-template-columns:1fr}
   .offer{padding:30px 24px}
   .timeline{grid-template-columns:1fr;gap:14px}
@@ -391,7 +384,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
     <p class="hero-text">Osobní trenér a závodník HYROX. Trénuju v Praze a online s každým, kdo chce být silnější a vydržet víc.</p>
     <p class="hero-place"><svg class="ic"><use href="#i-map-pin"/></svg>Next.Move Churchill, Holešovice a Karlín</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="#osobni">Osobní trénink v Praze</a>
+      <a class="btn btn-primary" href="#kontakt">Rezervuj si trénink</a>
     </div>
   </div>
   <button class="video-toggle" id="videoToggle" aria-label="Pozastavit video"><svg class="ic"><use href="#i-pause"/></svg></button>
@@ -498,7 +491,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
         </ul>
         <div class="push"></div>
         <p class="price">Cena<b>od 800 Kč</b>za 60 min</p>
-        <a class="btn btn-dark" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
+        <a class="btn btn-primary" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
       </article>
 
       <article class="offer rv" id="online">
