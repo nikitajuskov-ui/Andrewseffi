@@ -163,11 +163,8 @@ section>.wrap{position:relative;z-index:1}
 }
 
 /* O mně */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .about-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:#000}
 .about-photo video{width:100%;height:100%;object-fit:cover}
-.about p{color:var(--muted);font-size:18px;margin-top:18px;max-width:520px}
-.about p:first-of-type{margin-top:26px}
 .partner{display:flex;align-items:center;gap:20px;margin-top:36px}
 .partner small{color:var(--muted);font-size:14px;white-space:nowrap}
 .partner-logo{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:16px;letter-spacing:.01em;transition:border-color .2s,background .2s}
@@ -178,28 +175,48 @@ section>.wrap{position:relative;z-index:1}
 .text-link:hover{color:var(--accent);border-color:var(--accent)}
 
 /* HYROX */
-.hyrox{border-top:1px solid var(--line)}
-.hyrox-grid{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
-.results li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
-.results li:last-child{border-bottom:1px solid var(--line)}
-.results h3{font-size:26px;letter-spacing:-.02em}
-.results p{color:var(--muted);font-size:15px;margin-top:2px}
-.results .time{font-size:clamp(24px,2.6vw,32px);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.next-race{margin-top:40px;padding:22px 24px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.next-race{margin-top:32px;padding:22px 24px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .next-race .lbl{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px}
 .next-race .lbl .ico{width:52px;height:52px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex:none}
 .next-race .lbl .ic{color:var(--accent);width:28px;height:28px}
 .next-race b{display:block;color:#fff;font-weight:500;font-size:18px;margin-top:2px}
 .next-race .days{color:var(--accent);font-weight:500;white-space:nowrap}
 .next-race a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500;white-space:nowrap}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:72px}
+/* O mně + HYROX */
+.ab-head{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start;margin-bottom:88px}
+.ab-statement{font-size:clamp(26px,2.7vw,42px);line-height:1.22;letter-spacing:-.025em;color:var(--text);max-width:760px}
+.ab-statement em{font-style:normal;color:var(--accent)}
+.ab-body{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.ab-text{font-size:19px;color:var(--muted);max-width:560px}
+.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.ab-stats dt{font-size:clamp(30px,3.2vw,50px);font-weight:500;line-height:1;letter-spacing:-.035em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-stats dd{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
+.ab-side .partner{margin-top:48px}
+.ab-hyrox{margin-top:160px;scroll-margin-top:110px}
+.ab-hyrox-head{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.ab-hyrox-head .lead{margin-top:0}
+.ab-hyrox .next-race{display:inline-flex}
+/* Instagram karusel */
+.ig{overflow:hidden}
+.ig-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--light)}
+.ig-profile small{display:block;color:var(--ink-muted);font-size:13.5px;line-height:1.3}
+.ig-marquee{overflow:hidden}
+.ig-track{display:flex;width:max-content;animation:igscroll 70s linear infinite}
+.ig-marquee:hover .ig-track{animation-play-state:paused}
+.ig-item{position:relative;display:block;flex:none;width:clamp(260px,26vw,400px);aspect-ratio:4/5;margin-right:16px;border-radius:18px;overflow:hidden;background:var(--light-3)}
+@keyframes igscroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.ig-track{animation:none}.ig-marquee{overflow-x:auto}}
+@media (max-width:600px){.ig-head .btn{display:none}.ig-item{width:72vw;margin-right:12px}.ig-track{animation-duration:55s}}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
 .strip figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:9/14;background:var(--surface)}
 .strip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .6s ease,filter .4s}
 .strip figure:hover video{transform:scale(1.03);filter:none}
 .strip figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.85),transparent 45%)}
-.strip figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.strip figcaption b{font-weight:500;font-size:19px}
-.strip figcaption span{color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px}
+.strip figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.strip figcaption b{display:block;font-weight:500;font-size:20px;line-height:1.2}
+.strip figcaption small{display:block;color:rgba(242,240,236,.7);font-size:13px;line-height:1.3;margin-top:2px}
+.strip figcaption .t{color:var(--accent);font-variant-numeric:tabular-nums;font-size:17px;font-weight:500;white-space:nowrap}
 
 /* Spolupráce */
 .offer-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
@@ -258,20 +275,11 @@ section>.wrap{position:relative;z-index:1}
 
 /* Recenze */
 /* Instagram feed */
-section.ig{padding-top:0}
-#o-mne{padding-bottom:72px}
-.ig-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.ig-item{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--surface)}
 .ig-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s ease;filter:saturate(.92)}
 .ig-item:hover img{transform:scale(1.04);filter:none}
-.ig-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .ig-profile{display:flex;align-items:center;gap:14px}
 .ig-avatar{width:56px;height:56px;border-radius:50%;padding:2px;background:var(--grad);flex:none}
-.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)}
 .ig-profile b{display:block;font-weight:500;font-size:17px;line-height:1.3}
-.ig-profile small{display:block;color:var(--muted);font-size:13.5px;line-height:1.3}
-@media (max-width:860px){.ig-grid{grid-template-columns:repeat(5,62%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-24px;padding-right:24px}.ig-grid::-webkit-scrollbar{display:none}.ig-item{scroll-snap-align:start}}
-@media (max-width:600px){.ig-grid{grid-template-columns:repeat(5,80%);gap:12px;margin-right:-20px;padding-right:20px}.ig-item{border-radius:16px}.ig-head .btn{display:none}}
 .reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
 .arrows{display:flex;gap:10px}
 .arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,color .2s}
@@ -337,7 +345,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 }
 @media (max-width:860px){
   section{padding:88px 0}
-  .about,.hyrox-grid,.faq-wrap{grid-template-columns:1fr;gap:40px}
+  .ab-head,.ab-body,.ab-hyrox-head,.faq-wrap{grid-template-columns:1fr;gap:40px}
+  .ab-head{gap:20px;margin-bottom:48px}
+  .ab-hyrox{margin-top:104px}
+  .ab-hyrox-head{gap:20px}
   .help-rows a{grid-template-columns:minmax(0,1fr) 52px;grid-template-areas:"num ic" "title ic" "desc desc";gap:6px 20px;padding:28px 0}
   .hr-num{grid-area:num}
   .hr-title{grid-area:title;font-size:30px}
@@ -374,6 +385,11 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .review-text{padding:30px 24px}
   .reviews-head .arrows{display:none}
   .partner{flex-direction:column;align-items:flex-start;gap:12px}
+  .ab-stats{grid-template-columns:1fr;gap:0;margin-top:36px;padding-top:0;border-top:0}
+  .ab-stats>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .ab-stats>div:last-child{border-bottom:1px solid var(--line)}
+  .ab-stats dt{font-size:28px}
+  .ab-stats dd{margin:0;text-align:right}
   .strip{grid-template-columns:repeat(4,80%);margin-right:-20px;padding-right:20px}
   .strip figure{aspect-ratio:4/5}
   .faq-card{min-height:480px}
@@ -381,7 +397,6 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   .contact{min-height:max(100svh,760px)}
   .contact .bg{bottom:auto;height:auto;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
   .contact::after{background:linear-gradient(to top,var(--bg) 0%,rgba(20,20,20,.88) 38%,rgba(20,20,20,.55) 56%,rgba(20,20,20,.12) 72%,rgba(20,20,20,.25) 88%,var(--bg) 100%)}
-  .results h3{font-size:22px}
   .video-toggle{display:none}
 }
 </style>
@@ -442,13 +457,12 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 <aside class="drawer" id="drawer" aria-label="Navigace">
   <nav>
     <a href="#pomoc"><small>01</small>S čím ti pomůžu</a>
-    <a href="#o-mne"><small>02</small>O mně</a>
-    <a href="#hyrox"><small>03</small>HYROX</a>
-    <a href="#jak"><small>04</small>Jak to probíhá</a>
-    <a href="#spoluprace"><small>05</small>Trénink & ceny</a>
-    <a href="#faq"><small>06</small>Časté otázky</a>
-    <a href="#recenze"><small>07</small>Recenze</a>
-    <a href="#kontakt"><small>08</small>Kontakt</a>
+    <a href="#o-mne"><small>02</small>O mně & HYROX</a>
+    <a href="#jak"><small>03</small>Jak to probíhá</a>
+    <a href="#spoluprace"><small>04</small>Trénink & ceny</a>
+    <a href="#faq"><small>05</small>Časté otázky</a>
+    <a href="#recenze"><small>06</small>Recenze</a>
+    <a href="#kontakt"><small>07</small>Kontakt</a>
   </nav>
   <div class="drawer-foot">
     <a data-wa="Ahoj Andrew, chci začít trénovat." href="https://wa.me/420607778616" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#b-whatsapp"/></svg></a>
@@ -527,73 +541,52 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </section>
 
-<!-- O MNĚ -->
-<section id="o-mne">
+<!-- O MNĚ + HYROX -->
+<section class="about2" id="o-mne">
   <span class="sec-num" aria-hidden="true">02</span>
-  <div class="wrap about">
-    <div class="about-photo rv"><video id="aboutVideo" src="video/o-mne.mp4" poster="img/o-mne-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Andrew Seffi"></video></div>
-    <div class="rv">
+  <div class="wrap">
+    <div class="ab-head rv">
       <h2 class="h2">O mně</h2>
-      <p>Jsem Andrew. Trénuju lidi v Praze i online a sám závodím v HYROX.</p>
-      <p>Stavím na jednoduchém plánu, dobré technice a pravidelnosti. Žádné extrémy, jen poctivá práce, která přináší výsledky.</p>
-      <div class="partner">
-        <small>Spolupracuji se značkou</small>
-        <a class="partner-logo" href="https://www.scitec.cz/" target="_blank" rel="noopener" aria-label="Scitec Nutrition – scitec.cz"><img src="img/scitec.png" alt="Scitec Nutrition" onerror="this.replaceWith('Scitec Nutrition')"><svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+      <p class="ab-statement">Jsem Andrew. Trénuju lidi v Praze i online a <em>sám závodím v HYROX.</em></p>
+    </div>
+    <div class="ab-body">
+      <div class="about-photo rv"><video id="aboutVideo" src="video/o-mne.mp4" poster="img/o-mne-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Andrew Seffi"></video></div>
+      <div class="ab-side rv">
+        <p class="ab-text">Stavím na jednoduchém plánu, dobré technice a pravidelnosti. Žádné extrémy, jen poctivá práce, která přináší výsledky.</p>
+        <dl class="ab-stats">
+          <div><dt>1:13:02</dt><dd>Nejlepší čas v HYROX</dd></div>
+          <div><dt>4</dt><dd>Závody v roce 2026</dd></div>
+          <div><dt>Top 24 %</dt><dd>Barcelona, 298. z 1 250</dd></div>
+        </dl>
+        <div class="partner">
+          <small>Spolupracuji se značkou</small>
+          <a class="partner-logo" href="https://www.scitec.cz/" target="_blank" rel="noopener" aria-label="Scitec Nutrition – scitec.cz"><img src="img/scitec.png" alt="Scitec Nutrition" onerror="this.replaceWith('Scitec Nutrition')"><svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- INSTAGRAM FEED (fotky jsou v img/ig/, každá vede na svůj příspěvek) -->
-<section class="ig" id="instagram" aria-label="Instagram">
-  <div class="wrap">
-    <div class="ig-head rv">
-      <a class="ig-profile" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener">
-        <span class="ig-avatar"><img src="img/ig/avatar.jpg" alt="Profilová fotka andrew_seffi" width="56" height="56"></span>
-        <span><b>@andrew_seffi</b><small>13,7 tis. sledujících</small></span>
-      </a>
-      <a class="btn btn-outline" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener"><svg class="ic"><use href="#b-instagram"/></svg>Sleduj mě na Instagramu</a>
-    </div>
-    <div class="ig-grid rv">
-      <a class="ig-item" href="https://www.instagram.com/p/DfrT21BjDTD/" target="_blank" rel="noopener"><img src="img/ig/barcelona.jpg" alt="HYROX Barcelona – cílový čas 1:15:17" loading="lazy" style="object-position:50% 50%"></a>
-      <a class="ig-item" href="https://www.instagram.com/p/Dc-ZfDCjIS3/" target="_blank" rel="noopener"><img src="img/ig/atheny.jpg" alt="HYROX Atény – cílový čas 1:14:34" loading="lazy" style="object-position:50% 55%"></a>
-      <a class="ig-item" href="https://www.instagram.com/p/DZAsNXDsqPq/" target="_blank" rel="noopener"><img src="img/ig/berlin.jpg" alt="HYROX Berlín" loading="lazy" style="object-position:50% 85%"></a>
-      <a class="ig-item" href="https://www.instagram.com/p/DW4MzIuDKJJ/" target="_blank" rel="noopener"><img src="img/ig/bologna.jpg" alt="HYROX Bologna – cílový čas 1:13:02" loading="lazy" style="object-position:50% 50%"></a>
-      <a class="ig-item" href="https://www.instagram.com/p/Df2b7RWslQE/" target="_blank" rel="noopener"><img src="img/ig/video.jpg" alt="Andrew Seffi na HYROX" loading="lazy" style="object-position:50% 50%"></a>
-    </div>
-  </div>
-</section>
-
-<!-- ZÁVODÍM V HYROX -->
-<section class="hyrox" id="hyrox">
-  <span class="sec-num" aria-hidden="true">03</span>
-  <div class="wrap">
-    <div class="hyrox-grid">
-      <div class="rv">
-        <h2 class="h2">Závodím v HYROX</h2>
-        <p class="lead">HYROX je osm kilometrových úseků běhu a mezi nimi osm silových disciplín. Z vlastní přípravy vím, jak na ni trénovat.</p>
-        <div class="next-race" id="nextRace"></div>
+    <div class="ab-hyrox" id="hyrox">
+      <div class="ab-hyrox-head rv">
+        <h3 class="h2">Závodím v HYROX</h3>
+        <div>
+          <p class="lead">HYROX je osm kilometrových úseků běhu a mezi nimi osm silových disciplín. Z vlastní přípravy vím, jak na ni trénovat.</p>
+          <div class="next-race" id="nextRace"></div>
+        </div>
       </div>
-      <ul class="results rv">
-        <li><div><h3>Barcelona</h3><p>listopad 2026 · 298. místo z 1 250</p></div><span class="time">1:15:17</span></li>
-        <li><div><h3>Atény</h3><p>září 2026</p></div><span class="time">1:14:34</span></li>
-        <li><div><h3>Berlín</h3><p>květen 2026</p></div><span class="time">1:21:12</span></li>
-        <li><div><h3>Bologna</h3><p>duben 2026</p></div><span class="time">1:13:02</span></li>
-      </ul>
-    </div>
-    <!-- Videa ze závodů: video/hyrox-*.mp4 (dokud chybí, ukazuje se fotka) -->
-    <div class="strip rv">
-      <figure><video muted loop playsinline preload="none" poster="img/hyrox-1.jpg" data-src="video/hyrox-barcelona.mp4" aria-label="HYROX Barcelona"></video><figcaption><b>Barcelona</b><span>1:15:17</span></figcaption></figure>
-      <figure><video muted loop playsinline preload="none" poster="img/hyrox-2.jpg" data-src="video/hyrox-atheny.mp4" aria-label="HYROX Atény"></video><figcaption><b>Atény</b><span>1:14:34</span></figcaption></figure>
-      <figure><video muted loop playsinline preload="none" poster="img/hyrox-3.jpg" data-src="video/hyrox-berlin.mp4" aria-label="HYROX Berlín"></video><figcaption><b>Berlín</b><span>1:21:12</span></figcaption></figure>
-      <figure><video muted loop playsinline preload="none" poster="img/hyrox-4.jpg" data-src="video/hyrox-bologna.mp4" aria-label="HYROX Bologna"></video><figcaption><b>Bologna</b><span>1:13:02</span></figcaption></figure>
+      <!-- Videa ze závodů: video/hyrox-*.mp4 (dokud chybí, ukazuje se fotka) -->
+      <div class="strip rv">
+        <figure><video muted loop playsinline preload="none" poster="img/hyrox-1.jpg" data-src="video/hyrox-barcelona.mp4" aria-label="HYROX Barcelona"></video><figcaption><span><b>Barcelona</b><small>listopad 2026 · 298. z 1 250</small></span><span class="t">1:15:17</span></figcaption></figure>
+        <figure><video muted loop playsinline preload="none" poster="img/hyrox-2.jpg" data-src="video/hyrox-atheny.mp4" aria-label="HYROX Atény"></video><figcaption><span><b>Atény</b><small>září 2026</small></span><span class="t">1:14:34</span></figcaption></figure>
+        <figure><video muted loop playsinline preload="none" poster="img/hyrox-3.jpg" data-src="video/hyrox-berlin.mp4" aria-label="HYROX Berlín"></video><figcaption><span><b>Berlín</b><small>květen 2026</small></span><span class="t">1:21:12</span></figcaption></figure>
+        <figure><video muted loop playsinline preload="none" poster="img/hyrox-4.jpg" data-src="video/hyrox-bologna.mp4" aria-label="HYROX Bologna"></video><figcaption><span><b>Bologna</b><small>duben 2026 · nejlepší čas</small></span><span class="t">1:13:02</span></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- JAK SPOLUPRÁCE PROBÍHÁ -->
 <section class="light process" id="jak">
-  <span class="sec-num" aria-hidden="true">04</span>
+  <span class="sec-num" aria-hidden="true">03</span>
   <div class="wrap">
     <div class="process-head rv">
       <h2 class="h2">Jak spolupráce <br>probíhá</h2>
@@ -613,7 +606,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 
 <!-- OSOBNÍ TRÉNINK / ONLINE / JÍDELNÍČEK  (ceny jsou ukázkové – uprav) -->
 <section id="spoluprace">
-  <span class="sec-num" aria-hidden="true">05</span>
+  <span class="sec-num" aria-hidden="true">04</span>
   <div class="wrap">
     <div class="offer-head rv">
       <h2 class="h2">Jak můžeme <br>spolupracovat</h2>
@@ -664,7 +657,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 
 <!-- ČASTÉ OTÁZKY -->
 <section class="light" id="faq">
-  <span class="sec-num" aria-hidden="true">06</span>
+  <span class="sec-num" aria-hidden="true">05</span>
   <div class="wrap">
     <div class="faq-wrap">
       <div class="faq-card rv">
@@ -686,7 +679,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 
 <!-- RECENZE KLIENTŮ  (ukázkové – nahraď skutečnými recenzemi a fotkami) -->
 <section id="recenze">
-  <span class="sec-num" aria-hidden="true">07</span>
+  <span class="sec-num" aria-hidden="true">06</span>
   <div class="wrap">
     <div class="reviews-head rv">
       <h2 class="h2">Co říkají klienti</h2>
@@ -724,9 +717,36 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </section>
 
+<!-- INSTAGRAM (karusel přes celou šířku; fotky v img/ig/, každá vede na svůj příspěvek) -->
+<section class="ig light" id="instagram" aria-label="Instagram">
+  <div class="wrap">
+    <div class="ig-head rv">
+      <a class="ig-profile" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener">
+        <span class="ig-avatar"><img src="img/ig/avatar.jpg" alt="Profilová fotka andrew_seffi" width="56" height="56"></span>
+        <span><b>@andrew_seffi</b><small>13,7 tis. sledujících</small></span>
+      </a>
+      <a class="btn btn-dark" href="https://www.instagram.com/andrew_seffi/" target="_blank" rel="noopener"><svg class="ic"><use href="#b-instagram"/></svg>Sleduj mě na Instagramu</a>
+    </div>
+  </div>
+  <div class="ig-marquee">
+    <div class="ig-track">
+      <a class="ig-item" href="https://www.instagram.com/p/DfrT21BjDTD/" target="_blank" rel="noopener"><img src="img/ig/barcelona.jpg" alt="HYROX Barcelona – cílový čas 1:15:17" fetchpriority="low" style="object-position:50% 50%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/Dc-ZfDCjIS3/" target="_blank" rel="noopener"><img src="img/ig/atheny.jpg" alt="HYROX Atény – cílový čas 1:14:34" fetchpriority="low" style="object-position:50% 55%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/DZAsNXDsqPq/" target="_blank" rel="noopener"><img src="img/ig/berlin.jpg" alt="HYROX Berlín" fetchpriority="low" style="object-position:50% 85%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/DW4MzIuDKJJ/" target="_blank" rel="noopener"><img src="img/ig/bologna.jpg" alt="HYROX Bologna – cílový čas 1:13:02" fetchpriority="low" style="object-position:50% 50%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/Df2b7RWslQE/" target="_blank" rel="noopener"><img src="img/ig/video.jpg" alt="Andrew Seffi na HYROX" fetchpriority="low" style="object-position:50% 50%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/DfrT21BjDTD/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ig/barcelona.jpg" alt="" fetchpriority="low" style="object-position:50% 50%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/Dc-ZfDCjIS3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ig/atheny.jpg" alt="" fetchpriority="low" style="object-position:50% 55%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/DZAsNXDsqPq/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ig/berlin.jpg" alt="" fetchpriority="low" style="object-position:50% 85%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/DW4MzIuDKJJ/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ig/bologna.jpg" alt="" fetchpriority="low" style="object-position:50% 50%"></a>
+      <a class="ig-item" href="https://www.instagram.com/p/Df2b7RWslQE/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ig/video.jpg" alt="" fetchpriority="low" style="object-position:50% 50%"></a>
+    </div>
+  </div>
+</section>
+
 <!-- KONTAKT -->
 <section class="contact" id="kontakt">
-  <span class="sec-num" aria-hidden="true">08</span>
+  <span class="sec-num" aria-hidden="true">07</span>
   <img class="bg" src="img/kontakt-2.jpg" alt="" loading="lazy">
   <div class="wrap rv">
     <h2>Začneme?</h2>
