@@ -235,21 +235,21 @@ section>.wrap{position:relative;z-index:1}
 
 /* Jak můžeme spolupracovat – řádky */
 .ofr-list{border-bottom:1px solid var(--line)}
-.ofr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.7fr) 220px;align-items:center;gap:48px;padding:44px 0;border-top:1px solid var(--line)}
+.ofr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 250px 220px;align-items:center;gap:48px;padding:44px 0;border-top:1px solid var(--line)}
 .ofr-num{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:14px}
 .ofr h3{font-size:clamp(22px,2vw,30px)}
-.ofr-name p{color:var(--accent);font-size:15px;font-weight:500;margin-top:6px}
 .ofr-feats{display:grid;gap:8px}
 .ofr-feats li{position:relative;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.5}
 .ofr-feats li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;border-radius:2px;background:var(--accent)}
 .ofr-feats a{border-bottom:1px solid rgba(255,255,255,.25)}
 .ofr-feats a:hover{color:var(--accent);border-color:var(--accent)}
+.ofr-price{display:flex;align-items:baseline;gap:8px}
 .ofr-price b{display:block;font-size:clamp(22px,1.9vw,28px);font-weight:500;color:#fff;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
-.ofr-price span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.ofr-price span{color:var(--muted);font-size:14px;white-space:nowrap}
 .ofr .btn{width:100%}
 .ofr .btn-primary{border:1.5px solid transparent;background-origin:border-box}
 @media (min-width:861px) and (max-width:1240px){
-  .ofr{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 200px;grid-template-areas:"name feats price" "name feats btn";gap:16px 36px}
+  .ofr{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 220px;grid-template-areas:"name feats price" "name feats btn";gap:16px 36px}
   .ofr-name{grid-area:name}.ofr-feats{grid-area:feats}.ofr-price{grid-area:price;align-self:end}.ofr .btn{grid-area:btn;align-self:start;margin-top:8px}
 }
 /* FAQ */
@@ -614,19 +614,19 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
     <div class="ofr-list">
       <article class="ofr rv" id="osobni">
-        <div class="ofr-name"><span class="ofr-num">01</span><h3>Osobní trénink</h3><p>V Praze, jeden na jednoho</p></div>
+        <div class="ofr-name"><span class="ofr-num">01</span><h3>Osobní trénink</h3></div>
         <ul class="ofr-feats"><li><a data-map="Next.Move Churchill Praha" href="#" target="_blank" rel="noopener">Next.Move Churchill</a>, <a data-map="Next.Move Holešovice Praha" href="#" target="_blank" rel="noopener">Holešovice</a> a <a data-map="Next.Move Karlín Praha" href="#" target="_blank" rel="noopener">Karlín</a></li><li>Plán podle tvého cíle a času</li><li>Příprava na HYROX i na běžnou formu</li></ul>
         <div class="ofr-price"><b>od 800 Kč</b><span>za 60 min</span></div>
         <a class="btn btn-primary" data-wa="Ahoj Andrew, chci si domluvit osobní trénink v Praze." href="https://wa.me/420607778616" target="_blank" rel="noopener">Domluvit trénink</a>
       </article>
       <article class="ofr rv" id="online">
-        <div class="ofr-name"><span class="ofr-num">02</span><h3>Online coaching</h3><p>Odkudkoliv, plán v mobilu</p></div>
+        <div class="ofr-name"><span class="ofr-num">02</span><h3>Online coaching</h3></div>
         <ul class="ofr-feats"><li>Tréninkový plán na každý týden</li><li>Kontrola techniky z tvých videí</li><li>Check-in a úpravy přes WhatsApp</li></ul>
         <div class="ofr-price"><b>od 2 500 Kč</b><span>měsíčně</span></div>
         <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o online coaching." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci online coaching</a>
       </article>
       <article class="ofr rv" id="jidelnicek">
-        <div class="ofr-name"><span class="ofr-num">03</span><h3>Jídelníček na míru</h3><p>K tréninku i samostatně</p></div>
+        <div class="ofr-name"><span class="ofr-num">03</span><h3>Jídelníček na míru</h3></div>
         <ul class="ofr-feats"><li>Plán jídel podle cíle a tréninku</li><li>Flexibilní výběr, ne pevný jídelníček</li><li>Úpravy podle toho, jak se ti daří</li></ul>
         <div class="ofr-price"><b>od 1 500 Kč</b><span>jednorázově</span></div>
         <a class="btn btn-outline" data-wa="Ahoj Andrew, mám zájem o jídelníček na míru." href="https://wa.me/420607778616" target="_blank" rel="noopener">Chci jídelníček</a>
